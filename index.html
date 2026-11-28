@@ -16,8 +16,13 @@
 </head>
 <body>
   <header>
-    <a href="index.html">My Personal Museum</a>
-    <nav aria-label="Main navigation">
+    <a href="index.html" class="logo">My Personal Museum</a>
+
+    <button type="button" id="menu-button" class="menu-button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+      <span class="menu-icon" aria-hidden="true">&#9776;</span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
       <a href="index.html" aria-current="page">Home</a>
       <a href="collection.html">My Collection</a>
     </nav>

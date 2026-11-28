@@ -7,6 +7,9 @@ import { searchMetIds, getMetArtworks } from "./MetAPI.mjs";
 import { searchCleveland } from "./ClevelandAPI.mjs";
 import { formatMetArtwork, formatClevelandArtwork } from "./ArtworkFormatter.mjs";
 import { Gallery } from "./Gallery.mjs";
+import { initMenu } from "./Menu.mjs";
+
+initMenu();
 
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
