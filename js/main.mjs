@@ -1,18 +1,15 @@
-import { searchMetIds, getMetArtworks } from "./MetAPI.mjs";
-import { searchCleveland } from "./ClevelandAPI.mjs";
-import { formatMetArtwork, formatClevelandArtwork } from "./ArtworkFormatter.mjs";
+import { setImageWithFallback } from "./utils.mjs";
 
-async function testFormatter() {
-  const ids = await searchMetIds("flowers");
-  const metResult = await getMetArtworks(ids, 0, 12);
-  console.log("Met formatted:", formatMetArtwork(metResult.artworks[0]));
+const goodImage = document.createElement("img");
+setImageWithFallback(goodImage, "https://openaccess-cdn.clevelandart.org/1953.155/1953.155_web.jpg", "Spring Flowers");
 
-  const clevelandResult = await searchCleveland("flowers", 0, 12);
-  console.log("Cleveland formatted:", formatClevelandArtwork(clevelandResult.artworks[0]));
+const emptyImage = document.createElement("img");
+setImageWithFallback(emptyImage, "", "Artwork without image");
 
-  // An artwork with missing data, to test the default texts
-  const empty = formatClevelandArtwork({ id: 1, title: "", creators: [], images: null });
-  console.log("Empty artwork:", empty);
+const brokenImage = document.createElement("img");
+setImageWithFallback(brokenImage, "https://example.com/does-not-exist.jpg", "Broken link");
+
+for (const image of [goodImage, emptyImage, brokenImage]) {
+  image.width = 250;
+  document.querySelector("main").append(image);
 }
-
-testFormatter();

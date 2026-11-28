@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Image not available">
+  <rect width="400" height="300" fill="#E6E1D8"/>
+  <rect x="140" y="70" width="120" height="100" fill="none" stroke="#1F2A44" stroke-width="6"/>
+  <text x="200" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#1F2A44">Image not available</text>
+</svg>
