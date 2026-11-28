@@ -23,9 +23,30 @@
     </nav>
   </header>
 
-  <main>
+   <main>
     <h1>Explore art from two museums</h1>
-    <p>The search form and the results will go here.</p>
+    <p>Search a theme and see artworks from The Met and the Cleveland Museum of Art side by side.</p>
+
+    <form id="search-form" role="search">
+      <label for="search-input">Search a theme</label>
+      <input type="search" id="search-input" name="term" placeholder="For example: flowers">
+      <button type="submit">Search</button>
+    </form>
+
+    <section aria-labelledby="themes-heading">
+      <h2 id="themes-heading">Suggested themes</h2>
+      <ul id="theme-list">
+        <li><button type="button" class="theme-button" data-theme="flowers">Flowers</button></li>
+        <li><button type="button" class="theme-button" data-theme="portrait">Portraits</button></li>
+        <li><button type="button" class="theme-button" data-theme="sea">Sea</button></li>
+        <li><button type="button" class="theme-button" data-theme="cats">Cats</button></li>
+        <li><button type="button" class="theme-button" data-theme="garden">Gardens</button></li>
+      </ul>
+    </section>
+
+    <p id="status" aria-live="polite"></p>
+
+    <section id="results" aria-label="Search results"></section>
   </main>
 
   <footer>
