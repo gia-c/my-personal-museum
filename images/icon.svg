@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="My Personal Museum icon">
+  <rect width="512" height="512" rx="96" fill="#1F2A44"/>
+  <rect x="104" y="104" width="304" height="304" fill="none" stroke="#FAF7F2" stroke-width="16"/>
+  <path d="M256 340 C190 290 170 250 170 220 C170 190 195 172 218 172 C235 172 250 182 256 195 C262 182 277 172 294 172 C317 172 342 190 342 220 C342 250 322 290 256 340 Z" fill="#B5523B"/>
+</svg>
