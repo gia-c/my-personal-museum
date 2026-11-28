@@ -1,21 +1,18 @@
 import { searchMetIds, getMetArtworks } from "./MetAPI.mjs";
-import { searchCleveland, getClevelandArtwork } from "./ClevelandAPI.mjs";
+import { searchCleveland } from "./ClevelandAPI.mjs";
+import { formatMetArtwork, formatClevelandArtwork } from "./ArtworkFormatter.mjs";
 
-async function testBothMuseums() {
+async function testFormatter() {
   const ids = await searchMetIds("flowers");
   const metResult = await getMetArtworks(ids, 0, 12);
-  console.log("Met artworks:", metResult.artworks.length);
+  console.log("Met formatted:", formatMetArtwork(metResult.artworks[0]));
 
   const clevelandResult = await searchCleveland("flowers", 0, 12);
-  console.log("Cleveland total:", clevelandResult.total);
-  console.log("Cleveland artworks:", clevelandResult.artworks.length);
+  console.log("Cleveland formatted:", formatClevelandArtwork(clevelandResult.artworks[0]));
 
-  const first = clevelandResult.artworks[0];
-  console.log("First Cleveland title:", first.title);
-
-  const detail = await getClevelandArtwork(first.id);
-  console.log("Detail title:", detail.title);
-  console.log("Description:", detail.description);
+  // An artwork with missing data, to test the default texts
+  const empty = formatClevelandArtwork({ id: 1, title: "", creators: [], images: null });
+  console.log("Empty artwork:", empty);
 }
 
-testBothMuseums();
+testFormatter();
