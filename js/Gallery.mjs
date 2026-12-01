@@ -3,49 +3,45 @@
  * Class that shows artwork cards (or a message) inside a container.
  */
 
-import { setImageWithFallback } from "./utils.mjs";
-
-// Museum names shown on each card
-const MUSEUM_NAMES = {
-  met: "The Met",
-  cleveland: "Cleveland Museum of Art",
-};
-
-/**
- * Create an HTML element with a class and a text.
- * Using textContent keeps the page safe from strange text in the data.
- * @param {string} tag - Tag name, for example "p"
- * @param {string} className - CSS class
- * @param {string} text - Text inside the element
- * @returns {HTMLElement}
- */
-function makeElement(tag, className, text) {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  return element;
-}
+import { setImageWithFallback, makeElement, MUSEUM_NAMES } from "./utils.mjs";
+import { createFavoriteButton } from "./FavoriteButton.mjs";
 
 export class Gallery {
   /**
    * @param {HTMLElement} container - The element where the cards will be shown
+   * @param {Favorites} favorites - The favorites list (from Favorites.mjs)
+   * @param {Function|null} onRemove - Optional. If it is given, every card shows
+   *        a Remove button and this function is called after an artwork is removed.
    */
-  constructor(container) {
+  constructor(container, favorites, onRemove = null) {
     this.container = container;
+    this.favorites = favorites;
+    this.onRemove = onRemove;
+    this.list = null;
   }
 
   /** Remove everything inside the container. */
   clear() {
     this.container.replaceChildren();
+    this.list = null;
   }
 
   /**
    * Show a message (loading, no results, error) instead of cards.
    * @param {string} text - The message
+   * @param {string} type - "info" (default), "loading", "empty" or "error"
    */
-  showMessage(text) {
+  showMessage(text, type = "info") {
     this.clear();
-    this.container.append(makeElement("p", "gallery-message", text));
+
+    const message = makeElement("p", `gallery-message message-${type}`, text);
+
+    // An error is announced right away by screen readers
+    if (type === "error") {
+      message.setAttribute("role", "alert");
+    }
+
+    this.container.append(message);
   }
 
   /**
@@ -63,8 +59,34 @@ export class Gallery {
     }
 
     this.container.append(list);
+    this.list = list;
   }
 
+  /**
+   * Add more cards at the end of the list that is already shown.
+   * @param {object[]} artworks - Artworks in the common format
+   * @returns {HTMLElement|null} The first new card (or null if there are none)
+   */
+  addArtworks(artworks) {
+    // If nothing is shown yet, start a new list
+    if (!this.list) {
+      this.showArtworks(artworks);
+      return this.list.firstElementChild;
+    }
+
+    let firstNewCard = null;
+
+    for (const artwork of artworks) {
+      const card = this.createCard(artwork);
+      if (!firstNewCard) {
+        firstNewCard = card;
+      }
+      this.list.append(card);
+    }
+
+    return firstNewCard;
+  }
+  
   /**
    * Create the card of one artwork.
    * @param {object} artwork - Artwork in the common format
@@ -79,12 +101,29 @@ export class Gallery {
     image.loading = "lazy";
     setImageWithFallback(image, artwork.image, artwork.alt);
 
-    const title = makeElement("h3", "card-title", artwork.title);
+    const title = document.createElement("h3");
+    title.className = "card-title";
+    const titleLink = document.createElement("a");
+    titleLink.href = `artwork.html?source=${artwork.source}&id=${artwork.id}`;
+    titleLink.textContent = artwork.title;
+    title.append(titleLink);
+
     const artist = makeElement("p", "card-artist", artwork.artist);
     const date = makeElement("p", "card-date", artwork.date);
     const museum = makeElement("p", `card-museum museum-${artwork.source}`, MUSEUM_NAMES[artwork.source]);
 
-    item.append(image, title, artist, date, museum);
+    // The image goes inside a wrapper, so the hover zoom stays inside the card
+    const imageWrapper = document.createElement("div");
+    imageWrapper.className = "card-image-wrapper";
+    imageWrapper.append(image);
+
+    item.append(imageWrapper, title, artist, date, museum);
+    // On the collection page we show Remove, everywhere else the heart button
+    if (this.onRemove) {
+      item.append(this.createRemoveButton(artwork));
+    } else {
+      item.append(createFavoriteButton(artwork, this.favorites));
+    }
 
     // Link to the museum website (only if the museum gave one)
     if (artwork.link) {
@@ -98,5 +137,24 @@ export class Gallery {
     }
 
     return item;
+  }
+  /**
+   * Create the Remove button of an artwork (used on the collection page).
+   * @param {object} artwork - Artwork in the common format
+   * @returns {HTMLButtonElement}
+   */
+  createRemoveButton(artwork) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "remove-button";
+    button.textContent = "Remove";
+    button.setAttribute("aria-label", `Remove ${artwork.title} from favorites`);
+
+    button.addEventListener("click", () => {
+      this.favorites.remove(artwork.key);
+      this.onRemove(artwork);
+    });
+
+    return button;
   }
 }

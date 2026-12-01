@@ -1,25 +1,88 @@
-.card-grid {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
-}
+/* ==========================================================
+   My Personal Museum - styles.css
+   Mobile first: the base styles are for small screens and the
+   media queries at the end change things for larger screens.
+   ========================================================== */
 
-.card-image {
-  max-width: 100%;
-  height: auto;
-}
-
-
+/* ---------- Colors, fonts and base ---------- */
 :root {
   --color-background: #FAF7F2;
   --color-navy: #1F2A44;
   --color-accent: #B5523B;
   --color-text: #222222;
+  --color-muted: #4A4A4A;
   --color-border: #E6E1D8;
+  --font-headings: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", Arial, sans-serif;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-headings);
+  font-weight: 600;
+  color: var(--color-navy);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 0.5rem 0 0;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Visible focus for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Elements that receive the focus from the code (no outline needed) */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* ---------- Header and navigation ---------- */
 header {
   display: flex;
   flex-wrap: wrap;
@@ -35,25 +98,23 @@ header a {
 }
 
 .logo {
+  font-family: var(--font-headings);
   font-size: 1.25rem;
-  font-weight: bold;
+  font-weight: 600;
 }
 
-/* Hamburger button (small screens) */
 .menu-button {
   background: none;
   border: 2px solid #FFFFFF;
   border-radius: 4px;
   color: #FFFFFF;
+  cursor: pointer;
   font-size: 1.5rem;
   padding: 0.25rem 0.75rem;
-  cursor: pointer;
 }
 
-.menu-button:focus-visible,
-header a:focus-visible {
-  outline: 3px solid #FFFFFF;
-  outline-offset: 3px;
+header :focus-visible {
+  outline-color: #FFFFFF;
 }
 
 /* The menu is hidden on small screens until the button is pressed */
@@ -74,6 +135,332 @@ header a:focus-visible {
   text-decoration: underline;
 }
 
+/* ---------- Search form, themes and filters ---------- */
+#search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+#search-form label {
+  width: 100%;
+  font-weight: 600;
+}
+
+#search-input {
+  flex: 1 1 12rem;
+}
+
+input[type="search"],
+select {
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-navy);
+  border-radius: 4px;
+  color: var(--color-text);
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+}
+
+#theme-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.theme-button {
+  background-color: #FFFFFF;
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.35rem 1rem;
+}
+
+.theme-button:hover {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.filters input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: -1rem;
+}
+
+/* ---------- Buttons ---------- */
+#search-form button[type="submit"],
+.more-button {
+  background-color: var(--color-navy);
+  border: none;
+  border-radius: 4px;
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.6rem 1.2rem;
+}
+
+.more-button {
+  margin-top: 1rem;
+}
+
+#surprise-button {
+  background-color: var(--color-accent);
+  border: none;
+  border-radius: 4px;
+  color: #FFFFFF;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.6rem 1.2rem;
+}
+
+.remove-button,
+#clear-button {
+  background: none;
+  border: 2px solid var(--color-navy);
+  border-radius: 4px;
+  color: var(--color-navy);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+}
+
+.more-button:disabled,
+#surprise-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.favorite-button {
+  background: none;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  cursor: pointer;
+  line-height: 0;
+  padding: 0.4rem;
+}
+
+.favorite-button svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* Saved: the heart is filled */
+.favorite-button[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.favorite-button[aria-pressed="true"] svg {
+  fill: currentColor;
+  animation: heart-pop 0.35s ease-out;
+}
+
+/* ---------- Messages ---------- */
+#status {
+  min-height: 1.5rem;
+  color: var(--color-muted);
+}
+
+.gallery-message {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+}
+
+.message-loading {
+  font-style: italic;
+}
+
+.message-error {
+  color: #8C3B2A;
+  font-weight: 600;
+}
+
+/* Loading spinner, drawn before the "Loading..." text */
+.message-loading::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---------- Results and cards ---------- */
+/* One column on small screens, two museums side by side on large screens.
+   min() keeps the column from being wider than the screen. */
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 2rem;
+}
+#results h2 {
+  color: var(--color-accent);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(31, 42, 68, 0.12);
+  padding: 0.75rem;
+  animation: fade-in-up 0.5s ease-out both;
+}
+
+.card-image-wrapper {
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-image {
+  transform: scale(1.06);
+}
+
+.card-title a {
+  color: var(--color-navy);
+}
+
+.card-artist,
+.card-date {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.card-museum {
+  align-self: flex-start;
+  display: inline-block;
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+  padding: 0.1rem 0.7rem;
+}
+
+.museum-met {
+  background-color: var(--color-accent);
+}
+
+.museum-cleveland {
+  background-color: var(--color-navy);
+}
+
+.card .favorite-button,
+.card .remove-button {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.card > a:last-child {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Artwork detail page ---------- */
+#artwork-detail {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.detail-image,
+.detail-info {
+  animation: fade-in 0.5s ease-out both;
+}
+
+.detail-image {
+  height: auto;
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.detail-info p {
+  margin: 0;
+}
+
+.detail-artist {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ---------- Collection page ---------- */
+#collection-count {
+  color: var(--color-muted);
+}
+
+#clear-button {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+footer a {
+  color: #FFFFFF;
+}
+
+footer :focus-visible {
+  outline-color: #FFFFFF;
+}
+
+/* ---------- Animations ---------- */
 @keyframes slide-down {
   from {
     opacity: 0;
@@ -85,8 +472,59 @@ header a:focus-visible {
   }
 }
 
-/* Large screens: no button, the menu is always visible in a row */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Larger screens ---------- */
 @media (min-width: 700px) {
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  main {
+    padding: 2rem;
+  }
+
+  header {
+    padding: 1rem 2rem;
+  }
+
+  /* No hamburger button: the menu is always visible in a row */
   .menu-button {
     display: none;
   }
@@ -95,14 +533,22 @@ header a:focus-visible {
     display: flex;
     flex-direction: row;
     width: auto;
-    padding-top: 0;
     gap: 1.5rem;
+    padding-top: 0;
+  }
+
+  #artwork-detail {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 }
 
-/* People who prefer less motion get no animation */
+/* ---------- People who prefer less motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .main-nav.open {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

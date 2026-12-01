@@ -30,8 +30,14 @@
   </header>
 
   <main>
-    <h1>My Collection</h1>
-    <p>Your saved artworks will appear here.</p>
+    <h1 id="collection-title" tabindex="-1">My Collection</h1>
+    <p id="collection-count"></p>
+    <button type="button" id="clear-button" hidden>Clear collection</button>
+    <p id="status" aria-live="polite"></p>
+
+    <div id="collection-results"></div>
+
+    <p><a href="index.html">Go to the search</a></p>
   </main>
 
    <footer>

@@ -28,6 +28,18 @@ function makeAltText(title, artist) {
 }
 
 /**
+ * Remove HTML tags from a text (in case the museum sends them).
+ * @param {string|null|undefined} value - The text to clean
+ * @returns {string}
+ */
+function removeTags(value) {
+  if (typeof value !== "string") {
+    return "";
+  }
+  return value.replace(/<[^>]*>/g, "");
+}
+
+/**
  * Convert an artwork from the Met into the common format.
  * @param {object} artwork - Artwork data from MetAPI.mjs
  * @returns {object}
@@ -85,6 +97,6 @@ export function formatClevelandArtwork(artwork) {
     imageLarge: imageUrl,
     alt: makeAltText(title, artist),
     link: artwork.url || "",
-    description: textOrDefault(artwork.description, ""),
+    description: textOrDefault(removeTags(artwork.description), ""),
   };
 }

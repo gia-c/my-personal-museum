@@ -11,14 +11,18 @@ const FIELDS = "id,title,creators,creation_date,technique,url,images";
 
 /**
  * Search the Cleveland Museum by a keyword.
- * It only returns artworks that have an image and are free to use (CC0).
+ * It only returns artworks that are free to use (CC0), and that have an image if onlyWithImage is true.
  * @param {string} term - Word to search, for example "flowers"
  * @param {number} skip - How many results to skip (0 the first time)
  * @param {number} limit - How many artworks to get
+ * @param {boolean} onlyWithImage - true to get only artworks that have an image
  * @returns {Promise<{artworks: object[], total: number}>}
  */
-export async function searchCleveland(term, skip = 0, limit = 12) {
-  const url = `${BASE_URL}?q=${encodeURIComponent(term)}&has_image=1&cc0=1&skip=${skip}&limit=${limit}&fields=${FIELDS}`;
+export async function searchCleveland(term, skip = 0, limit = 12, onlyWithImage = true) {
+  let url = `${BASE_URL}?q=${encodeURIComponent(term)}&cc0=1&skip=${skip}&limit=${limit}&fields=${FIELDS}`;
+  if (onlyWithImage) {
+    url += "&has_image=1";
+  }
   const response = await fetch(url);
 
   if (!response.ok) {

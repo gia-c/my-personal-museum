@@ -41,6 +41,9 @@
 
     <section aria-labelledby="themes-heading">
       <h2 id="themes-heading">Suggested themes</h2>
+      <p>
+      <button type="button" id="surprise-button">Surprise me</button>
+      </p>
       <ul id="theme-list">
         <li><button type="button" class="theme-button" data-theme="flowers">Flowers</button></li>
         <li><button type="button" class="theme-button" data-theme="portrait">Portraits</button></li>
@@ -50,17 +53,31 @@
       </ul>
     </section>
 
+    <div class="filters">
+      <label for="museum-filter">Show</label>
+      <select id="museum-filter">
+        <option value="all">All museums</option>
+        <option value="met">The Met only</option>
+        <option value="cleveland">Cleveland Museum only</option>
+      </select>
+
+      <input type="checkbox" id="images-filter" checked>
+      <label for="images-filter">Only with images</label>
+    </div>
+
     <p id="status" aria-live="polite"></p>
 
-    <div id="results">
-      <section aria-labelledby="met-heading">
+     <div id="results">
+      <section id="met-section" aria-labelledby="met-heading">
         <h2 id="met-heading">From The Met</h2>
         <div id="met-results"></div>
+        <button type="button" id="met-more" class="more-button" hidden>Load more from The Met</button>
       </section>
 
-      <section aria-labelledby="cleveland-heading">
+      <section id="cleveland-section" aria-labelledby="cleveland-heading">
         <h2 id="cleveland-heading">From the Cleveland Museum of Art</h2>
         <div id="cleveland-results"></div>
+        <button type="button" id="cleveland-more" class="more-button" hidden>Load more from Cleveland</button>
       </section>
     </div>
   </main>
