@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Personal Museum | My Collection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Collection | My Personal Museum</title>
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <meta name="description" content="Your saved favorite artworks from The Met and the Art Institute of Chicago.">
+  <meta name="author" content="Gisela Casas">
 
   <!-- Fonts: Playfair Display (headings) and Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,10 +17,11 @@
   <script type="module" src="js/collection.mjs"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
     <a href="index.html" class="logo">My Personal Museum</a>
 
-    <button type="button" id="menu-button" class="menu-button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+    <button type="button" id="menu-button" class="menu-button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
       <span class="menu-icon" aria-hidden="true">&#9776;</span>
     </button>
 
@@ -29,12 +31,12 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <h1 id="collection-title" tabindex="-1">My Collection</h1>
     <p id="collection-count"></p>
     <button type="button" id="clear-button" hidden>Clear collection</button>
     <p id="status" aria-live="polite"></p>
-
+    <h2 class="visually-hidden">Saved artworks</h2>
     <div id="collection-results"></div>
 
     <p><a href="index.html">Go to the search</a></p>

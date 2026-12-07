@@ -11,7 +11,7 @@ export function initMenu() {
   function setMenu(isOpen) {
     nav.classList.toggle("open", isOpen);
     button.setAttribute("aria-expanded", String(isOpen));
-    button.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+
     // \u2715 is an X and \u2630 is the hamburger icon
     icon.textContent = isOpen ? "\u2715" : "\u2630";
   }

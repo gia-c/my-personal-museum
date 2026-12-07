@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Personal Museum | Artwork Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artwork Details | My Personal Museum</title>
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <meta name="description" content="See the details of an artwork from The Met or the Art Institute of Chicago and save it to your collection.">
+  <meta name="author" content="Gisela Casas">
 
   <!-- Fonts: Playfair Display (headings) and Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,10 +17,11 @@
   <script type="module" src="js/artwork.mjs"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
     <a href="index.html" class="logo">My Personal Museum</a>
 
-    <button type="button" id="menu-button" class="menu-button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+    <button type="button" id="menu-button" class="menu-button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
       <span class="menu-icon" aria-hidden="true">&#9776;</span>
     </button>
 
@@ -29,7 +31,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <p><a href="index.html">&larr; Back to search</a></p>
     <h1 id="artwork-title">Artwork details</h1>
     <p id="status" aria-live="polite"></p>

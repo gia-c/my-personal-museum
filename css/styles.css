@@ -82,6 +82,35 @@ img {
   outline: none;
 }
 
+/* Text only for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Skip to main content" link: visible only when it gets the keyboard focus */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 10;
+  background-color: #FFFFFF;
+  border-radius: 4px;
+  color: var(--color-navy);
+  padding: 0.5rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 /* ---------- Header and navigation ---------- */
 header {
   display: flex;

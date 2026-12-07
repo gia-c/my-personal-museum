@@ -62,7 +62,7 @@ function showArtwork(artwork) {
     link.textContent = "See on the museum website";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", `See ${artwork.title} on the museum website (opens in a new tab)`);
+     link.append(makeElement("span", "visually-hidden", `: ${artwork.title} (opens in a new tab)`));
     info.append(link);
   }
 

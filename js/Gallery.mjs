@@ -132,7 +132,9 @@ export class Gallery {
       link.textContent = "View at the museum";
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.setAttribute("aria-label", `View ${artwork.title} at the museum (opens in a new tab)`);
+      
+      // Extra text only for screen readers, so every link has a different name
+      link.append(makeElement("span", "visually-hidden", `: ${artwork.title} (opens in a new tab)`));
       item.append(link);
     }
 
