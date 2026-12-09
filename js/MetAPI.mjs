@@ -51,8 +51,7 @@ export async function getMetObject(id) {
       return null;
     }
     return await response.json();
-  } catch (error) {
-    console.error(`Could not load Met object ${id}:`, error);
+  } catch {
     return null;
   }
 }

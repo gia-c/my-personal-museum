@@ -94,8 +94,7 @@ async function loadMet(term) {
     // Show the button only if there are more IDs to check
     metMoreButton.hidden = metNextIndex >= metIds.length;
     return true;
-  } catch (error) {
-    console.error("Met error:", error);
+  } catch {
     metGallery.showMessage("Sorry, we could not load artworks from The Met. Please try again.", "error");
     return false;
   }
@@ -121,8 +120,7 @@ async function loadCleveland(term) {
     // Show the button only if the museum has more artworks
     clevelandMoreButton.hidden = clevelandNextSkip >= clevelandTotal;
     return true;
-  } catch (error) {
-    console.error("Cleveland error:", error);
+  } catch {
     clevelandGallery.showMessage("Sorry, we could not load artworks from the Cleveland Museum. Please try again.", "error");
     return false;
   }
@@ -143,8 +141,7 @@ async function loadMoreMet() {
     metMoreButton.hidden = metNextIndex >= metIds.length;
     showStatus(`Loaded ${artworks.length} more artworks from The Met.`);
     focusCard(firstNewCard);
-  } catch (error) {
-    console.error("Met error:", error);
+  } catch {
     showStatus("Sorry, we could not load more artworks from The Met. Please try again.");
   }
 
@@ -168,8 +165,7 @@ async function loadMoreCleveland() {
     clevelandMoreButton.hidden = clevelandNextSkip >= clevelandTotal;
     showStatus(`Loaded ${artworks.length} more artworks from the Cleveland Museum.`);
     focusCard(firstNewCard);
-  } catch (error) {
-    console.error("Cleveland error:", error);
+  } catch {
     showStatus("Sorry, we could not load more artworks from the Cleveland Museum. Please try again.");
   }
 
@@ -226,8 +222,8 @@ async function handleSurprise() {
   let artwork = null;
   try {
     artwork = await findRandomArtwork();
-  } catch (error) {
-    console.error("Surprise error:", error);
+  } catch {
+    // If something fails, artwork stays empty and the message below is shown
   }
 
   surpriseButton.disabled = false;

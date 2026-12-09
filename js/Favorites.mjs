@@ -21,8 +21,8 @@ export class Favorites {
           return list;
         }
       }
-    } catch (error) {
-      console.error("Could not read the favorites:", error);
+    } catch {
+      // The saved data could not be read, so we start with an empty list
     }
     return [];
   }
@@ -31,8 +31,8 @@ export class Favorites {
   save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.items));
-    } catch (error) {
-      console.error("Could not save the favorites:", error);
+    } catch {
+      // The browser did not allow saving (for example, in private mode)
     }
   }
 
@@ -46,9 +46,7 @@ export class Favorites {
   /**
    * @returns {number} How many favorites there are
    */
-  count() {
-    return this.items.length;
-  }
+  
 
   /**
    * Check if an artwork is a favorite.

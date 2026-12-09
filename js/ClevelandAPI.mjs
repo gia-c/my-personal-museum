@@ -48,8 +48,7 @@ export async function getClevelandArtwork(id) {
 
     const data = await response.json();
     return data.data;
-  } catch (error) {
-    console.error(`Could not load Cleveland artwork ${id}:`, error);
+  } catch  {
     return null;
   }
 }
