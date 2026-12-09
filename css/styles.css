@@ -342,8 +342,8 @@ select {
 /* ---------- Results and cards ---------- */
 /* One column on small screens, two museums side by side on large screens.
    min() keeps the column from being wider than the screen. */
-#results {
-  display: grid;
+#results[hidden] {
+  display: none;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
   gap: 2rem;
 }

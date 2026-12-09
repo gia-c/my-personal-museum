@@ -30,6 +30,7 @@ const clevelandSection = document.querySelector("#cleveland-section");
 const metMoreButton = document.querySelector("#met-more");
 const clevelandMoreButton = document.querySelector("#cleveland-more");
 const surpriseButton = document.querySelector("#surprise-button");
+const resultsContainer = document.querySelector("#results");
 
 const favorites = new Favorites();
 const metGallery = new Gallery(document.querySelector("#met-results"), favorites);
@@ -187,6 +188,7 @@ async function handleSearch(term) {
   }
 
   lastTerm = cleanTerm;
+  resultsContainer.hidden = false;
   showStatus(`Searching for ${cleanTerm}...`);
 
   const [metWorked, clevelandWorked] = await Promise.all([loadMet(cleanTerm), loadCleveland(cleanTerm)]);
